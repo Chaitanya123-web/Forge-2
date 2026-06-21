@@ -1,0 +1,54 @@
+{
+  "version": "1",
+  "agent": {
+    "name": "Hermes",
+    "role": "orchestrator"
+  },
+  "model": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model": "gemini-2.5-flash",
+    "apiKey": {
+      "source": "env",
+      "id": "GEMINI_API_KEY"
+    },
+    "fallback": {
+      "provider": "groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-120b",
+      "apiKey": {
+        "source": "env",
+        "id": "GROQ_API_KEY"
+      }
+    }
+  },
+  "memory": {
+    "enabled": true,
+    "persistAcrossSessions": true,
+    "searchEnabled": true
+  },
+  "skills": {
+    "directory": "./skills"
+  },
+  "cron": [
+    {
+      "schedule": "*/10 * * * *",
+      "task": "Post a one-line progress update to #sprint-main and #agent-log. Format: emoji + what was completed + what is next + any blockers.",
+      "channel": "#sprint-main"
+    }
+  ],
+  "slack": {
+    "enabled": true,
+    "mode": "socket",
+    "appToken": {
+      "source": "env",
+      "id": "SLACK_APP_TOKEN"
+    },
+    "botToken": {
+      "source": "env",
+      "id": "SLACK_BOT_TOKEN"
+    },
+    "primaryChannel": "#sprint-main",
+    "channels": ["#sprint-main", "#agent-log"]
+  }
+}

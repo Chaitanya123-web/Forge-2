@@ -1,0 +1,49 @@
+{
+  "version": "1",
+  "workspace": {
+    "root": "./",
+    "name": "forge2-qualifier"
+  },
+  "gateway": {
+    "port": 3141,
+    "host": "localhost"
+  },
+  "channels": {
+    "slack": {
+      "enabled": true,
+      "mode": "socket",
+      "appToken": {
+        "source": "env",
+        "provider": "default",
+        "id": "SLACK_APP_TOKEN"
+      },
+      "botToken": {
+        "source": "env",
+        "provider": "default",
+        "id": "SLACK_BOT_TOKEN"
+      },
+      "channels": ["#agent-coder", "#agent-log"]
+    }
+  },
+  "model": {
+    "provider": "groq",
+    "baseUrl": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "apiKey": {
+      "source": "env",
+      "provider": "default",
+      "id": "GROQ_API_KEY"
+    },
+    "fallback": {
+      "provider": "ollama",
+      "baseUrl": "http://localhost:11434/v1",
+      "model": "qwen2.5-coder",
+      "apiKey": "ollama"
+    }
+  },
+  "agent": {
+    "name": "OpenClaw",
+    "reportFormat": "What I Did / What's Left / What Needs Your Call",
+    "workingDirectory": "./"
+  }
+}
